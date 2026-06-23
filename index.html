@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff8f2" />
+    <title>自家果园蜜桃 | 清晨采摘直达</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <style>
+      :root {
+        --cream: #fff8f2;
+        --cream-deep: #fff0e8;
+        --paper: #fffdf8;
+        --peach: #ff8b52;
+        --peach-deep: #9e420c;
+        --leaf: #396a25;
+        --leaf-soft: #dff4d2;
+        --earth: #231915;
+        --earth-soft: #675145;
+        --line: #ead4c9;
+        --shadow: 0 18px 42px rgba(74, 55, 40, 0.12);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 0;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 0;
+        overflow-x: hidden;
+        color: var(--earth);
+        background: var(--cream);
+        font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        letter-spacing: 0;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      img,
+      iframe {
+        display: block;
+        max-width: 100%;
+      }
+
+      a,
+      button {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+      }
+
+      .page {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 12% 22%, rgba(255, 139, 82, 0.1), transparent 26%),
+          radial-gradient(circle at 90% 56%, rgba(57, 106, 37, 0.08), transparent 28%),
+          var(--cream);
+      }
+
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        z-index: 30;
+        display: flex;
+        width: min(100%, 480px);
+        height: 56px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        transform: translateX(-50%);
+        color: var(--peach-deep);
+        background: rgba(255, 248, 242, 0.78);
+        border-bottom: 1px solid rgba(234, 212, 201, 0.7);
+        backdrop-filter: blur(16px);
+      }
+
+      .brand {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+
+      .brand-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .icon {
+        font-family: "Material Symbols Rounded";
+        font-size: 23px;
+        font-style: normal;
+        line-height: 1;
+      }
+
+      .icon-button {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        color: inherit;
+        background: transparent;
+        border-radius: 999px;
+        transition: transform 180ms ease, background-color 180ms ease;
+      }
+
+      .icon-button:active {
+        transform: scale(0.94);
+        background: rgba(255, 139, 82, 0.14);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 100svh;
+        place-items: end center;
+        padding: 88px 20px 78px;
+        text-align: center;
+        isolation: isolate;
+      }
+
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        overflow: hidden;
+      }
+
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: scale(calc(1.04 + var(--hero-progress, 0) * 0.1)) translateY(calc(var(--hero-progress, 0) * 20px));
+        transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background: linear-gradient(180deg, rgba(35, 25, 21, 0.2) 0%, rgba(35, 25, 21, 0.08) 34%, rgba(255, 248, 242, 0.88) 88%, var(--cream) 100%);
+      }
+
+      .hero-copy {
+        width: 100%;
+        max-width: 340px;
+        color: #fff;
+        text-shadow: 0 2px 18px rgba(35, 25, 21, 0.35);
+        transform: translateY(18px);
+        opacity: 0;
+        animation: enter-soft 760ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        margin: 0 0 14px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        backdrop-filter: blur(10px);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(32px, 9vw, 44px);
+        line-height: 1.08;
+        font-weight: 700;
+      }
+
+      .hero-copy p {
+        margin-top: 14px;
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 16px;
+        line-height: 1.8;
+        font-weight: 600;
+      }
+
+      .scroll-cue {
+        position: absolute;
+        bottom: 34px;
+        left: 50%;
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        color: var(--peach-deep);
+        border-radius: 999px;
+        transform: translateX(-50%);
+        animation: cue 780ms ease-in-out infinite alternate;
+      }
+
+      .section {
+        padding: 74px 20px;
+      }
+
+      .section-title {
+        max-width: 310px;
+        margin: 0 auto 26px;
+        text-align: center;
+      }
+
+      .section-title .tag {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: var(--peach-deep);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      h2 {
+        font-size: 27px;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+
+      .lead {
+        margin-top: 14px;
+        color: var(--earth-soft);
+        font-size: 16px;
+        line-height: 1.85;
+        font-weight: 600;
+      }
+
+      .morning {
+        position: relative;
+        min-height: 82svh;
+        display: grid;
+        align-items: center;
+      }
+
+      .morning-photo {
+        position: relative;
+        height: 58svh;
+        min-height: 420px;
+        overflow: hidden;
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .morning-photo img {
+        width: 100%;
+        height: 112%;
+        object-fit: cover;
+        transform: translateY(calc(var(--morning-progress, 0) * -42px));
+        transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .story-card {
+        position: relative;
+        z-index: 2;
+        width: calc(100% - 28px);
+        margin: -86px auto 0;
+        padding: 24px;
+        background: rgba(255, 253, 248, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 24px;
+        box-shadow: 0 16px 38px rgba(74, 55, 40, 0.12);
+        backdrop-filter: blur(18px);
+      }
+
+      .story-card strong {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--leaf);
+        font-size: 14px;
+      }
+
+      .story-card p {
+        color: var(--earth);
+        font-size: 18px;
+        line-height: 1.85;
+        font-weight: 600;
+      }
+
+      .varieties {
+        background: linear-gradient(180deg, transparent 0%, var(--cream-deep) 100%);
+      }
+
+      .feature-photo {
+        position: relative;
+        height: 280px;
+        margin-bottom: 26px;
+        overflow: hidden;
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .feature-photo img {
+        width: 100%;
+        height: 112%;
+        object-fit: cover;
+        transform: translateY(calc(var(--feature-progress, 0) * -34px));
+        transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .flip-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .flip-card {
+        display: block;
+        width: 100%;
+        height: 168px;
+        padding: 0;
+        color: inherit;
+        text-align: left;
+        background: transparent;
+        border-radius: 22px;
+        perspective: 1100px;
+      }
+
+      .flip-inner {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform-style: preserve-3d;
+      }
+
+      .flip-card.is-flipped .flip-inner {
+        transform: rotateY(180deg);
+      }
+
+      .flip-face {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 16px;
+        align-items: center;
+        padding: 14px;
+        overflow: hidden;
+        background: var(--paper);
+        border: 1px solid rgba(234, 212, 201, 0.78);
+        border-radius: 22px;
+        box-shadow: 0 10px 28px rgba(74, 55, 40, 0.08);
+        backface-visibility: hidden;
+      }
+
+      .flip-back {
+        grid-template-columns: 1fr;
+        color: #fff;
+        background: linear-gradient(135deg, var(--peach-deep), var(--leaf));
+        transform: rotateY(180deg);
+      }
+
+      .flip-face img {
+        width: 112px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 16px;
+      }
+
+      .flip-face h3 {
+        font-size: 21px;
+        line-height: 1.2;
+      }
+
+      .flip-face p {
+        margin-top: 8px;
+        color: var(--earth-soft);
+        font-size: 14px;
+        line-height: 1.65;
+        font-weight: 600;
+      }
+
+      .flip-back p {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .chip {
+        padding: 5px 9px;
+        color: var(--leaf);
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--leaf-soft);
+        border-radius: 999px;
+      }
+
+      .contact {
+        padding-bottom: calc(118px + var(--safe-bottom));
+        background: var(--paper);
+      }
+
+      .contact-panel {
+        padding: 24px;
+        background: linear-gradient(180deg, #fffdf8, #fff3ec);
+        border: 1px solid rgba(234, 212, 201, 0.8);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .price {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 4px;
+        margin: 8px 0 20px;
+        color: var(--peach-deep);
+      }
+
+      .price span:nth-child(2) {
+        font-size: 42px;
+        font-weight: 700;
+      }
+
+      .info-list {
+        display: grid;
+        gap: 12px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--earth-soft);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .info-item .icon {
+        color: var(--leaf);
+        font-size: 20px;
+      }
+
+      .map-card {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 16px;
+        color: inherit;
+        text-decoration: none;
+        background:
+          linear-gradient(90deg, rgba(57, 106, 37, 0.12) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(57, 106, 37, 0.12) 1px, transparent 1px),
+          #f4f9ee;
+        background-size: 28px 28px;
+        border: 1px solid rgba(57, 106, 37, 0.18);
+        border-radius: 20px;
+        transition: transform 180ms ease, border-color 180ms ease;
+      }
+
+      .map-card:active {
+        transform: scale(0.98);
+        border-color: rgba(57, 106, 37, 0.42);
+      }
+
+      .map-pin {
+        display: inline-flex;
+        width: max-content;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 11px;
+        color: var(--leaf);
+        font-size: 13px;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.84);
+        border-radius: 999px;
+      }
+
+      .map-card strong {
+        font-size: 17px;
+      }
+
+      .map-card p {
+        color: var(--earth-soft);
+        font-size: 13px;
+        line-height: 1.6;
+        font-weight: 600;
+      }
+
+      .bottom-cta {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        z-index: 35;
+        display: grid;
+        width: min(100%, 480px);
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 12px 16px calc(12px + var(--safe-bottom));
+        transform: translateX(-50%);
+        background: rgba(255, 253, 248, 0.9);
+        border-top: 1px solid rgba(234, 212, 201, 0.74);
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 -12px 32px rgba(74, 55, 40, 0.12);
+        backdrop-filter: blur(18px);
+      }
+
+      .cta {
+        display: inline-flex;
+        min-width: 0;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--peach-deep);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        background: var(--cream-deep);
+        border-radius: 999px;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      .cta.primary {
+        color: #fff;
+        background: var(--peach-deep);
+        box-shadow: inset 0 -2px 0 rgba(35, 25, 21, 0.18);
+      }
+
+      .cta:active {
+        transform: scale(0.96);
+      }
+
+      .drawer {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 50;
+        display: grid;
+        place-items: end center;
+        padding: 20px 20px calc(20px + var(--safe-bottom));
+        pointer-events: none;
+        visibility: hidden;
+      }
+
+      .drawer::before {
+        position: fixed;
+        inset: 0;
+        content: "";
+        background: rgba(35, 25, 21, 0.34);
+        opacity: 0;
+        backdrop-filter: blur(8px);
+        transition: opacity 260ms ease;
+      }
+
+      .drawer-panel {
+        position: relative;
+        width: min(100%, 340px);
+        padding: 22px;
+        text-align: center;
+        background: var(--paper);
+        border-radius: 28px;
+        box-shadow: 0 22px 70px rgba(35, 25, 21, 0.22);
+        transform: translateY(18px);
+        opacity: 0;
+        transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+      }
+
+      .drawer.is-open {
+        pointer-events: auto;
+        visibility: visible;
+      }
+
+      .drawer.is-open::before,
+      .drawer.is-open .drawer-panel {
+        opacity: 1;
+      }
+
+      .drawer.is-open .drawer-panel {
+        transform: translateY(0);
+      }
+
+      .qr {
+        width: 190px;
+        height: 190px;
+        margin: 18px auto;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+
+      .qr img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .close-drawer {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        color: var(--earth-soft);
+        background: transparent;
+      }
+
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 620ms ease, transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      [data-stagger="1"] {
+        transition-delay: 90ms;
+      }
+
+      [data-stagger="2"] {
+        transition-delay: 180ms;
+      }
+
+      @keyframes enter-soft {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes cue {
+        to {
+          transform: translate(-50%, 7px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 1ms !important;
+          transition-duration: 1ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar" aria-label="页面导航">
+        <button class="icon-button" aria-label="菜单">
+          <span class="icon">menu</span>
+        </button>
+        <div class="brand" aria-label="自家果园蜜桃">
+          <span class="icon">spa</span>
+          <span class="brand-text">自家果园蜜桃</span>
+        </div>
+        <a class="icon-button" href="#contact" aria-label="查看购买方式">
+          <span class="icon">shopping_basket</span>
+        </a>
+      </header>
+
+      <main>
+        <section class="hero" aria-label="果园首屏">
+          <div class="hero-media" aria-hidden="true">
+            <img src="assets/peach-asset-1.jpg" alt="" />
+          </div>
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="icon">wb_sunny</span> 果园直供 · 当季新摘</div>
+            <h1>从枝头到餐桌，只隔一个清晨</h1>
+            <p>自家桃园小批量采摘，按成熟度发货，把自然的甜留给每一箱桃子。</p>
+          </div>
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="icon">keyboard_arrow_down</span>
+          </div>
+        </section>
+
+        <section class="section morning" id="morning">
+          <div>
+            <div class="section-title" data-reveal>
+              <span class="tag">每天清晨采摘</span>
+              <h2>太阳刚落到叶尖，我们开始挑第一批桃子。</h2>
+              <p class="lead">先看颜色，再摸软硬，只摘够熟、够香、经得起运输的果子。</p>
+            </div>
+            <div class="morning-photo" data-reveal>
+              <img src="assets/peach-asset-1.jpg" alt="清晨自然光下枝头成熟的桃子" />
+            </div>
+            <article class="story-card" data-reveal>
+              <strong>采摘 · 分拣 · 装箱</strong>
+              <p>每一箱都会避开磕碰果，铺好缓冲，再从果园发出。你收到的不是仓库里的库存，而是当天认真挑过的一份清甜。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section varieties" id="varieties">
+          <div class="section-title" data-reveal>
+            <span class="tag">桃子特写 · 轻触翻转</span>
+            <h2>三种当季风味，各有一口记忆点。</h2>
+          </div>
+          <div class="feature-photo" data-reveal>
+            <img src="assets/peach-asset-2.jpg" alt="桃子特写，果皮带有自然光泽" />
+          </div>
+          <div class="flip-grid" aria-label="桃子品种">
+            <button class="flip-card" type="button" data-reveal aria-label="翻转查看蜜桃详情">
+              <span class="flip-inner">
+                <span class="flip-face">
+                  <img src="assets/peach-asset-1.jpg" alt="水蜜桃" />
+                  <span>
+                    <h3>顶级水蜜桃</h3>
+                    <p>皮薄肉厚，汁水充盈，入口是温柔的清甜。</p>
+                    <span class="chip-row"><span class="chip">香气足</span><span class="chip">适合送礼</span></span>
+                  </span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span>
+                    <h3>建议吃法</h3>
+                    <p>常温放 1-2 天更软糯，冷藏后口感更清爽。适合老人、小朋友和喜欢浓郁果香的人。</p>
+                  </span>
+                </span>
+              </span>
+            </button>
+
+            <button class="flip-card" type="button" data-reveal data-stagger="1" aria-label="翻转查看油桃详情">
+              <span class="flip-inner">
+                <span class="flip-face">
+                  <img src="assets/peach-asset-2.jpg" alt="红颜油桃" />
+                  <span>
+                    <h3>红颜油桃</h3>
+                    <p>果肉紧致，甜中带一点酸，爽脆无毛。</p>
+                    <span class="chip-row"><span class="chip">脆甜</span><span class="chip">耐运输</span></span>
+                  </span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span>
+                    <h3>建议吃法</h3>
+                    <p>洗净就能直接吃，适合放进便当、露营果盘，也适合喜欢脆口水果的朋友。</p>
+                  </span>
+                </span>
+              </span>
+            </button>
+
+            <button class="flip-card" type="button" data-reveal data-stagger="2" aria-label="翻转查看蟠桃详情">
+              <span class="flip-inner">
+                <span class="flip-face">
+                  <img src="assets/peach-asset-3.jpg" alt="福寿蟠桃" />
+                  <span>
+                    <h3>福寿蟠桃</h3>
+                    <p>独特扁圆外形，果香更集中，传统名品。</p>
+                    <span class="chip-row"><span class="chip">果香浓</span><span class="chip">稀缺批次</span></span>
+                  </span>
+                </span>
+                <span class="flip-face flip-back">
+                  <span>
+                    <h3>建议吃法</h3>
+                    <p>成熟后香气明显，适合切块冷藏，也适合作为家庭聚餐后的清甜收尾。</p>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="section contact" id="contact">
+          <div class="section-title" data-reveal>
+            <span class="tag">果园直发</span>
+            <h2>想尝鲜，今天就能预订。</h2>
+            <p class="lead">价格会随成熟批次浮动，电话或微信确认当天可发的品种。</p>
+          </div>
+          <div class="contact-panel" data-reveal>
+            <div class="price" aria-label="参考价格 98 元 5 千克">
+              <span>¥</span><span>98</span><span>/ 5kg</span>
+            </div>
+            <div class="info-list">
+              <div class="info-item"><span class="icon">verified</span><span>自家果园采摘，全国 48 小时内发出</span></div>
+              <div class="info-item"><span class="icon">eco</span><span>自然成熟，不催熟，按成熟度分批发货</span></div>
+              <div class="info-item"><span class="icon">schedule</span><span>在线时间 08:00 - 20:00</span></div>
+            </div>
+            <a class="map-card" href="https://uri.amap.com/marker?position=114.427405,37.155228&name=%E8%87%AA%E5%AE%B6%E6%9E%9C%E5%9B%AD%E8%9C%9C%E6%A1%83" target="_blank" rel="noreferrer">
+              <span class="map-pin"><span class="icon">location_on</span> 地图定位</span>
+              <strong>自家桃园 · 产地直发</strong>
+              <p>点击打开地图查看定位。上线时可替换为你家的真实果园地址与经纬度。</p>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-cta" aria-label="联系购买">
+      <a class="cta" href="tel:13800000000"><span class="icon">call</span><span>一键拨号</span></a>
+      <button class="cta primary" type="button" id="openWechat"><span class="icon">qr_code_2</span><span>微信咨询</span></button>
+    </nav>
+
+    <aside class="drawer" id="wechatDrawer" aria-hidden="true">
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="wechatTitle">
+        <button class="icon-button close-drawer" type="button" id="closeWechat" aria-label="关闭微信二维码">
+          <span class="icon">close</span>
+        </button>
+        <h2 id="wechatTitle">扫码联系果园</h2>
+        <div class="qr">
+          <img src="assets/peach-asset-4.jpg" alt="微信二维码" />
+        </div>
+        <p class="lead">这里可替换为你的真实微信二维码。当前先使用素材占位，方便完整预览购买路径。</p>
+      </div>
+    </aside>
+
+    <script>
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      );
+
+      document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+      const page = document.documentElement;
+      const hero = document.querySelector(".hero");
+      const morning = document.querySelector(".morning");
+      const feature = document.querySelector(".feature-photo");
+
+      let ticking = false;
+      const updateScrollMotion = () => {
+        const viewport = window.innerHeight || 1;
+        const heroProgress = clamp(window.scrollY / viewport, 0, 1);
+        page.style.setProperty("--hero-progress", heroProgress.toFixed(3));
+
+        const setSectionProgress = (el, name) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const progress = clamp((viewport - rect.top) / (viewport + rect.height), 0, 1);
+          page.style.setProperty(name, progress.toFixed(3));
+        };
+
+        setSectionProgress(morning, "--morning-progress");
+        setSectionProgress(feature, "--feature-progress");
+        ticking = false;
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateScrollMotion);
+          ticking = true;
+        }
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", updateScrollMotion);
+      updateScrollMotion();
+
+      document.querySelectorAll(".flip-card").forEach((card) => {
+        card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+      });
+
+      const drawer = document.getElementById("wechatDrawer");
+      const openWechat = document.getElementById("openWechat");
+      const closeWechat = document.getElementById("closeWechat");
+
+      const setDrawer = (open) => {
+        drawer.classList.toggle("is-open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+
+      openWechat.addEventListener("click", () => setDrawer(true));
+      closeWechat.addEventListener("click", () => setDrawer(false));
+      drawer.addEventListener("click", (event) => {
+        if (event.target === drawer) setDrawer(false);
+      });
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") setDrawer(false);
+      });
+    </script>
+  </body>
+</html>
